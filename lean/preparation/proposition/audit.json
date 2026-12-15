@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零基 n=0 时取到第一个素数 2，实数分母为 1，所得数值等于原文 u₁。",
+      "clause": "prime-ratio",
+      "conclusion": "对任一零基下标 n，Lean 中 u n 等于原文一基第 n+1 项的素数与序号之比。",
+      "definitions": "Nat.nth Nat.Prime n 按升序取零基第 n 个素数，等于原文 pₙ₊₁。分母先在实数域中取 n+1，再求商。",
+      "dependencies": "对应关系使用 Mathlib 的 Nat.nth 素数枚举、自然数到实数的转换及实数加法与除法。",
+      "hypotheses": "原文要求素数按从小到大排列，且从一开始编号。冻结稿两种语言的假设均明确这两个约定。",
+      "nonvacuity": "素数序列无限，所有自然数下标均有对应项。分母 n+1 恒为正，每个比值均有定义。",
+      "quantifiers": "原文比值定义适用于每个正整数下标，Lean 函数定义适用于每个零基自然数下标，加一对应覆盖全部原项。",
+      "scope_and_credit": "比值定义见 Erdős 与 Prachar 第 251 页。Erdős 在 1965 年第 204 页用 uₖ 表示同一比值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "即使给 k=1 约定空前缀条件，j=2 仍以 u₂=3/2<u₁=2 否定右侧条件，故可排除该端点。",
+      "clause": "positive-predecessor-range",
+      "conclusion": "Lean 的 0<n 落实冻结双语题面中的 k≥2，并允许 j=1 作为较早项参加比较。",
+      "definitions": "一基候选 k 与零基候选 n 以 k=n+1 对应。比较前项时，零基下标仍可取 0。",
+      "dependencies": "候选范围通过自然数的加一保序及正整数范围换算。排除 k=1 用到首两个素数 2 和 3。",
+      "hypotheses": "ErPr61 第 256 页左侧最大值取正偏移 1≤i<k。取非空前缀所需的最小候选是 k=2。",
+      "nonvacuity": "最早的允许候选 k=2 有前项 j=1，且右侧还要与从 j=3 起的所有比值严格比较。",
+      "quantifiers": "候选变量遍历满足 0<n 的自然数。加一后恰好遍历所有满足 k≥2 的一基候选。",
+      "scope_and_credit": "ErPr61 第 256 页的 i<k 给出正确左端偏移范围。1965 年第 204 页印成 i≤k，会访问从一编号的序列中未定义的 u₀。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=0 对应首项 j=1，m=n−1 对应紧邻前项 j=k−1，两端都受严格不等式约束。",
+      "clause": "earlier-strict-comparison",
+      "conclusion": "Lean 的 u m < u n 对应 uⱼ<uₖ。它在整个前缀逐项保持原刊严格最大值条件的方向。",
+      "definitions": "左侧偏移 i 与 j=k−i 一一对应。有限前缀的最大值严格小于候选比值等价于此前每一项严格小于候选比值。",
+      "dependencies": "等价性使用加一保序、有限非空实数前缀可取最大值，以及严格不等式的传递性质。",
+      "hypotheses": "候选 n>0 保证至少有一个较早项。m<n 是比较的条件，两边均取同一实数比值函数的值。",
+      "nonvacuity": "对每个允许的 n，m=0 都满足 0<n，因而左侧量词至少有一个实际受约束的前项。",
+      "quantifiers": "对每个自然数 m，若 m<n，就要求相应的不等式成立。加一后恰好覆盖每个一基下标 1≤j<k。",
+      "scope_and_credit": "此条对应 ErPr61 第 256 页猜想左半式，并与 Er65b 第 204 页重述的前项严格比较一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=n+1 对应紧邻后项 j=k+1。任意更远的 j 仍纳入同一个全称量词。",
+      "clause": "later-strict-comparison",
+      "conclusion": "Lean 的 u n < u m 对应 uₖ<uⱼ，对所有较晚的项成立时等价于候选严格小于尾部最小值。",
+      "definitions": "原刊右侧对全部正偏移取最小值。令 j=k+i 即得到候选后的整段比值序列。",
+      "dependencies": "换算依赖自然数加一保序和实数严格序。素数定理用于解释原刊的最小值，Lean 直接逐项比较。",
+      "hypotheses": "素数定理给出 uⱼ→∞。因此足够晚的每项都高于第一个后项，整个尾部的最小值在一个有限前缀达到。",
+      "nonvacuity": "每个候选之后都有无穷多个比值可比较，并至少有一个实际后项实现尾部的最小值。",
+      "quantifiers": "对每个自然数 m，若 n<m，就要求比较成立。通过 j=m+1 可遍历全部一基下标 j>k。",
+      "scope_and_credit": "此条对应 ErPr61 第 256 页和 Er65b 第 204 页的猜想右半式，比较范围覆盖整个尾部。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集与任意有限集合均满足此命题。无穷但自然密度为零的指标集仍会否定这一有限性断言。",
+      "clause": "finiteness",
+      "conclusion": "集合有限就是页首猜想的结论。若否证该命题，可得同时满足两侧严格比较的指标有无穷多个。",
+      "definitions": "Set.Finite 作用于符合条件的全部下标。加一将该集合与原文一基分隔指标集双射对应。",
+      "dependencies": "一基与零基下标的双射保持有限性。文献的定理 2 用于推导自然密度零，有限性仍需单独的证据。",
+      "hypotheses": "两侧比较用逻辑合取连接。冻结题面明确允许没有合格下标，这也符合原文猜想的陈述。",
+      "nonvacuity": "对每个候选，两侧量词都有可比较的实际项。成员资格和该集合的基数由整个比值序列决定。",
+      "quantifiers": "集合遍历全部自然数候选，成员同时满足正下标要求、所有较早项的严格比较和所有较晚项的严格比较。",
+      "scope_and_credit": "全局猜想归功于 Erdős 与 Prachar。两种相邻步正下密度和两种三项无限各自只回答原文关于局部比较的其他问题。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "765c40b354b18b003e1c34c5a470cbf7c08c696d0bb5ef313ddf606beae365e1",
+  "repository": "lean4human/L4H-20261215-055443-943A-ErdosPracharPrimeRatioStrictSeparationIndicesAreFinite",
+  "reviewer_operation": "site-review-Fp5ATMHDJU9Gw1Z_RJ3brhnHPBoD_RzwGiwfQ_ZCUEg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "ErPr61 第 256 页页首明确猜想两侧全局严格比较同时成立的指标只有有限多个，Er65b 第 204 页重述。加一移位对齐素数、分母和比较下标。原猜想的非空有限前缀可取最大值，比值趋于无穷的尾部可取最小值，故两侧分别等价于 Lean 的逐项全称比较。下标双射保持这些比较及指标集的有限性。证明或否证冻结目标都完整回答该猜想。现有自然密度零、相邻步正下密度和三项无限的证据各有具体范围。",
+  "source_digest": "9b24463471725dfe645d9678c1f2dc36c812a0c44032d3aefad0ed2ea32a4250",
+  "target_id": "proposition"
+}
