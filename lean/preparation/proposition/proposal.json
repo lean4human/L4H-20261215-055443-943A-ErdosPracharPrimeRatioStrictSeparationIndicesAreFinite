@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The indices in the paper start at $1$. For each integer $n\\ge 1$, $p_n$ is the $n$th prime in increasing order, and $u_n=p_n/n$ is a real number.",
+      "id": "prime-ratio",
+      "lean_fragment": "let u : ℕ → ℝ := fun n => (Nat.nth Nat.Prime n : ℝ) / ((n : ℝ) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call an integer $k\\ge 2$ a separating index",
+      "id": "positive-predecessor-range",
+      "lean_fragment": "0 < n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl(\\forall j,\\ 1\\le j<k\\ \\Rightarrow\\ u_j<u_k\\bigr)",
+      "id": "earlier-strict-comparison",
+      "lean_fragment": "(∀ m : ℕ, m < n → u m < u n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl(\\forall j>k,\\ u_k<u_j\\bigr)",
+      "id": "later-strict-comparison",
+      "lean_fragment": "(∀ m : ℕ, n < m → u n < u m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are there only finitely many separating indices, allowing the set to be empty?",
+      "id": "finiteness",
+      "lean_fragment": "Set.Finite {n : ℕ | 0 < n ∧\n    (∀ m : ℕ, m < n → u m < u n) ∧\n    (∀ m : ℕ, n < m → u n < u m)}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ba964ba948cf6aaf3f90b5b2065cdf3b642513dd",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses finiteness of the set of separating indices. Real division and a shift from one-based to zero-based indexing preserve the prime ratios. Two universal conditions preserve the strict comparisons across the entire sequence.",
+      "credit": "Paul Erdős and Karl Prachar stated the conjecture on page 256 of their 1962 joint paper. Erdős restated it on page 204 of his 1965 survey. The joint paper’s Theorem 2 implies that the separating indices have natural density zero.",
+      "motivation": "A prime-to-index ratio can separate the sequence at its index by exceeding every earlier ratio and falling below every later ratio. Erdős and Prachar conjectured that only finitely many indices have this property.",
+      "statement": "Call an integer $k\\ge 2$ a separating index if every earlier ratio is strictly smaller than $u_k$ and every later ratio is strictly larger than $u_k$. Thus $k$ must satisfy\n\n$$\\bigl(\\forall j,\\ 1\\le j<k\\ \\Rightarrow\\ u_j<u_k\\bigr)\\quad\\land\\quad\\bigl(\\forall j>k,\\ u_k<u_j\\bigr).$$\n\nAre there only finitely many separating indices, allowing the set to be empty?",
+      "title": "The Erdős–Prachar finiteness question for prime-to-index ratios strictly separating all earlier and later terms"
+    },
+    "zh": {
+      "contribution": "Lean 用实数除法表示同一比值，用加一移位把零基下标对应到原文的一基下标，并保留对全部前项和后项的严格比较。目标断言满足两侧条件的指标集合有限。",
+      "credit": "Paul Erdős 与 Karl Prachar 在 1962 年合著论文第 256 页提出这个猜想。Erdős 在 1965 年综述第 204 页重述。合著论文定理 2 蕴含分隔指标集的自然密度为零。",
+      "motivation": "素数与序号之比若严格大于此前每一项，同时严格小于此后每一项，就在该指标处分隔序列。Erdős 与 Prachar 猜想这样的指标只有有限多个。",
+      "statement": "若整数 $k\\ge 2$ 满足此前每一项都严格小于 $u_k$，且此后每一项都严格大于 $u_k$，就称 $k$ 为分隔指标。其条件为\n\n$$\\bigl(\\forall j,\\ 1\\le j<k\\ \\Rightarrow\\ u_j<u_k\\bigr)\\quad\\land\\quad\\bigl(\\forall j>k,\\ u_k<u_j\\bigr).$$\n\n这样的分隔指标是否只有有限多个，允许一个也没有？",
+      "title": "Erdős–Prachar 关于严格隔开此前及此后各项的素数与序号比值的指标有限性问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-055443-943A-ErdosPracharPrimeRatioStrictSeparationIndicesAreFinite",
+  "review_scope": {
+    "boundary_cases": "k≥2 时前缀有限且非空。若另约定 k=1 的前缀条件空真，后项 j=2 仍以 u₂=3/2<u₁=2 排除 k=1。素数定理给出尾部趋于无穷，所以尾部最小值存在。",
+    "correspondence": {
+      "conclusion": "候选集合的有限性用 Set.Finite 表达，包括空集。其否定断言存在无穷多个分隔指标。",
+      "correspondence": "以 k=n+1 对齐候选，以 j=m+1 对齐被比较项。原文左偏移 i 给出 j=k−i，右偏移 i 给出 j=k+i。最大值与最小值都可达到，所以两侧严格比较等价于相应的逐项全称比较。",
+      "definitions": "原文把从小到大排列的第 k 个素数除以正整数 k。Lean 用 Nat.nth Nat.Prime n 枚举同一序列，分母取 n+1，商在实数域中计算。",
+      "hypotheses": "原文左侧的取值范围要求 k≥2。每个更早的正整数下标及每个更晚的下标都要满足各自方向的严格不等式，两个条件同时成立。",
+      "reviewer": "site-review-Fp5ATMHDJU9Gw1Z_RJ3brhnHPBoD_RzwGiwfQ_ZCUEg",
+      "scope": "本题涉及分隔指标的全局有限性。相邻严格上升与下降的正下密度、连续严格上升与下降三项的无限性，以及全局指标的零自然密度均有各自的证据范围。",
+      "source_statement": "ErPr61 印刷第 256 页页首猜想满足两侧严格比较的指标至多有限多个，允许没有任何指标。Er65b 印刷第 204 页重述该猜想。"
+    },
+    "dependencies": "冻结目标使用 Mathlib 的自然数素数枚举、实数和实数除法、严格序及 Set.Finite。素数定理用于说明文献中尾部最小值的存在性和密度结果的指标换算。",
+    "domains": "Lean 的候选及比较指标为自然数。加一后恰覆盖原文的正整数下标。比值与两侧比较均在实数域中。",
+    "nonvacuity": "每个允许成为候选的下标至少有一个前项，也有无穷多个后项。题目允许最终没有同时满足两侧条件的指标。",
+    "preparer": "site-publication-ba964ba948cf6aaf3f90b5b2065cdf3b642513dd",
+    "reviewer": "site-review-Fp5ATMHDJU9Gw1Z_RJ3brhnHPBoD_RzwGiwfQ_ZCUEg",
+    "source_sha256": "9b24463471725dfe645d9678c1f2dc36c812a0c44032d3aefad0ed2ea32a4250",
+    "target_digest": "a2e212b16a85d2aa76a7a3a799d023e5f94d451eaac58fd96a8a143d7e6d4323"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Karl Prachar"
+    ],
+    "locator": "ErPr61, p. 256, opening conjecture. Er65b, p. 204, displayed strict maximum and minimum inequalities.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Prachar’s Theorem 2 shows that the separating indices have density zero because they form a strictly increasing ratio subsequence. Finiteness remains without a verified solution in the sources consulted.",
+    "revision": "ba964ba948cf6aaf3f90b5b2065cdf3b642513dd",
+    "sha256": "9b24463471725dfe645d9678c1f2dc36c812a0c44032d3aefad0ed2ea32a4250"
+  },
+  "source_digest": "9b24463471725dfe645d9678c1f2dc36c812a0c44032d3aefad0ed2ea32a4250",
+  "sources": {
+    "README.md": {
+      "sha256": "9b24463471725dfe645d9678c1f2dc36c812a0c44032d3aefad0ed2ea32a4250"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let u : ℕ → ℝ := fun n => (Nat.nth Nat.Prime n : ℝ) / ((n : ℝ) + 1)\n  Set.Finite {n : ℕ | 0 < n ∧\n    (∀ m : ℕ, m < n → u m < u n) ∧\n    (∀ m : ℕ, n < m → u n < u m)}\n",
+    "state": "preparing",
+    "target_digest": "a2e212b16a85d2aa76a7a3a799d023e5f94d451eaac58fd96a8a143d7e6d4323"
+  },
+  "target_id": "proposition"
+}
