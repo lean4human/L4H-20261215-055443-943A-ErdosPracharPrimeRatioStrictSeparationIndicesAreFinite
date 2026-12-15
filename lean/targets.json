@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-055443-943A-ErdosPracharPrimeRatioStrictSeparationIndicesAreFinite",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a2e212b16a85d2aa76a7a3a799d023e5f94d451eaac58fd96a8a143d7e6d4323",
+      "source": {
+        "revision": "7dcb564b4917d4eb0b36b6821152b7403bdaa599",
+        "path": "README.md",
+        "sha256": "766927d3ddfc6d84956ce82706b1582e6edc3bb58c568248e4562457db561f2d",
+        "authors": [
+          "Paul Erdős",
+          "Karl Prachar"
+        ],
+        "locator": "ErPr61, p. 256, opening conjecture. Er65b, p. 204, displayed strict maximum and minimum inequalities.",
+        "prior_credit": "Erdős and Prachar’s Theorem 2 shows that the separating indices have density zero because they form a strictly increasing ratio subsequence. Finiteness remains without a verified solution in the sources consulted."
+      },
+      "reading": {
+        "en": {
+          "statement": "Call an integer $k\\ge 2$ a separating index if every earlier ratio is strictly smaller than $u_k$ and every later ratio is strictly larger than $u_k$. Thus $k$ must satisfy\n\n$$\\bigl(\\forall j,\\ 1\\le j<k\\ \\Rightarrow\\ u_j<u_k\\bigr)\\quad\\land\\quad\\bigl(\\forall j>k,\\ u_k<u_j\\bigr).$$\n\nAre there only finitely many separating indices, allowing the set to be empty?",
+          "title": "The Erdős–Prachar finiteness question for prime-to-index ratios strictly separating all earlier and later terms",
+          "value": "The target keeps both strict comparisons across the entire sequence. It gives a precise finiteness claim whose negation is the existence of infinitely many separating indices."
+        },
+        "zh": {
+          "statement": "若整数 $k\\ge 2$ 满足此前每一项都严格小于 $u_k$，且此后每一项都严格大于 $u_k$，就称 $k$ 为分隔指标。其条件为\n\n$$\\bigl(\\forall j,\\ 1\\le j<k\\ \\Rightarrow\\ u_j<u_k\\bigr)\\quad\\land\\quad\\bigl(\\forall j>k,\\ u_k<u_j\\bigr).$$\n\n这样的分隔指标是否只有有限多个，允许一个也没有？",
+          "title": "Erdős–Prachar 关于严格隔开此前及此后各项的素数与序号比值的指标有限性问题",
+          "value": "目标保留与此前所有项及此后所有项的两侧严格比较。原题的有限性可精确证明或否证，否证即存在无穷多个这样的指标。"
+        }
+      }
+    }
+  }
 }
